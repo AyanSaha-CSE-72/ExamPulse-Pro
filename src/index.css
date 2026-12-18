@@ -1,0 +1,141 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color: #0f172a;
+    background-color: #f8fafc;
+  }
+  .font-mono, code, kbd {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Thin scrollbars */
+.scrollbar-thin::-webkit-scrollbar { height: 6px; width: 8px; }
+.scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+.scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ================= PRINT: A4 OMR SHEET ONLY ================= */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  /* Common: hide all app chrome and controls */
+  .no-print,
+  nav,
+  header.app-header,
+  aside,
+  button,
+  .sidebar,
+  .control-panel,
+  .print-hide {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  #root,
+  main {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: white !important;
+    width: 100% !important;
+    display: block !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  /* ---- OMR sheet mode (only when the sheet is mounted) ---- */
+  body:has(#omr-print-area) {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    height: 297mm !important;
+    overflow: hidden !important;
+  }
+  #omr-print-area {
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 210mm !important;
+    min-height: 297mm !important;
+    max-height: 297mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 7mm 8mm 6mm 8mm !important;
+    box-shadow: none !important;
+    border: none !important;
+    background-color: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+    z-index: 99999 !important;
+    transform: none !important;
+  }
+  body:has(#omr-print-area) #omr-print-area,
+  body:has(#omr-print-area) #omr-print-area * {
+    visibility: visible !important;
+  }
+  body:has(#omr-print-area) .app-shell {
+    display: none !important;
+  }
+
+  /* ---- Result cards mode (multi-page, two cards per row) ---- */
+  body:has(#result-cards-print-area) {
+    background: white !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+  .print-modal {
+    position: static !important;
+    inset: auto !important;
+    background: white !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    z-index: auto !important;
+    backdrop-filter: none !important;
+    display: block !important;
+  }
+  .print-modal .no-print {
+    display: none !important;
+  }
+  .rc-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 6mm !important;
+    padding: 8mm !important;
+    max-width: none !important;
+  }
+  .rc-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    border: 0.3mm solid #94a3b8 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
